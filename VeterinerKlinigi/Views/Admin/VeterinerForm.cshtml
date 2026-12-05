@@ -1,0 +1,60 @@
+﻿@model VeterinerKlinigi.Models.VeterinerFormViewModel
+@{
+    ViewData["Title"] = ViewBag.Islem;
+    string actionName = Model.Id == 0 ? "VeterinerEkle" : "VeterinerDuzenle";
+    var tumHizmetler = ViewBag.TumHizmetler as List<VeterinerKlinigi.Models.Hizmet> ?? new();
+}
+
+<h2>@ViewBag.Islem</h2>
+
+<form asp-action="@actionName" method="post" class="col-md-6 mt-3">
+    <input type="hidden" asp-for="Id" />
+    <div asp-validation-summary="ModelOnly" class="text-danger mb-2"></div>
+
+    <div class="mb-3">
+        <label asp-for="AdSoyad" class="form-label">Ad Soyad</label>
+        <input asp-for="AdSoyad" class="form-control" />
+        <span asp-validation-for="AdSoyad" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="UzmanlikAlani" class="form-label">Uzmanlık Alanı</label>
+        <input asp-for="UzmanlikAlani" class="form-control" placeholder="Örn: Küçük Hayvan, Cerrahi" />
+        <span asp-validation-for="UzmanlikAlani" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Telefon" class="form-label">Telefon</label>
+        <input asp-for="Telefon" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label asp-for="Email" class="form-label">E-posta (Giriş İçin)</label>
+        <input asp-for="Email" class="form-control" />
+        <span asp-validation-for="Email" class="text-danger"></span>
+    </div>
+    @if (Model.Id == 0)
+    {
+        <div class="mb-3">
+            <label asp-for="Sifre" class="form-label">Giriş Şifresi</label>
+            <input asp-for="Sifre" class="form-control" />
+            <span asp-validation-for="Sifre" class="text-danger"></span>
+        </div>
+    }
+    <div class="mb-3">
+        <label class="form-label">Verebildiği Hizmetler</label>
+        <div class="border rounded p-2">
+            @foreach (var h in tumHizmetler)
+            {
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" name="SeciliHizmetIds" value="@h.Id"
+                    @(Model.SeciliHizmetIds.Contains(h.Id) ? "checked" : "") />
+                    <label class="form-check-label">@h.Ad (@h.SureDakika dk - @h.Ucret ₺)</label>
+                </div>
+            }
+        </div>
+    </div>
+    <button type="submit" class="btn btn-success">Kaydet</button>
+    <a asp-action="Veterinerler" class="btn btn-secondary">İptal</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

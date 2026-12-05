@@ -1,0 +1,46 @@
+﻿@{
+    ViewData["Title"] = "Admin Paneli";
+}
+
+<h2 class="mb-4">Admin Yönetim Paneli</h2>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-3">
+        <div class="card text-bg-primary">
+            <div class="card-body">
+                <h6 class="card-title">Hizmetler</h6>
+                <h2 class="mb-0">@ViewBag.HizmetSayisi</h2>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-bg-success">
+            <div class="card-body">
+                <h6 class="card-title">Veteriner Hekimler</h6>
+                <h2 class="mb-0">@ViewBag.VeterinerSayisi</h2>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-bg-info">
+            <div class="card-body">
+                <h6 class="card-title">Kayıtlı Hayvanlar</h6>
+                <h2 class="mb-0">@ViewBag.HayvanSayisi</h2>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-bg-warning">
+            <div class="card-body">
+                <h6 class="card-title">Bekleyen Randevu</h6>
+                <h2 class="mb-0">@ViewBag.BekleyenRandevuSayisi</h2>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="list-group">
+    <a asp-action="Klinik" class="list-group-item list-group-item-action">Klinik Bilgileri ve Çalışma Saatleri</a>
+    <a asp-action="Hizmetler" class="list-group-item list-group-item-action">Hizmetleri Yönet (Ekle / Düzenle / Sil)</a>
+    <a asp-action="Veterinerler" class="list-group-item list-group-item-action">Veteriner Hekimleri ve Müsaitlik Saatlerini Yönet</a>
+</div>
