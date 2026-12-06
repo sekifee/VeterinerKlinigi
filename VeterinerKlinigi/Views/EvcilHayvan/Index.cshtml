@@ -1,0 +1,52 @@
+﻿@model List<VeterinerKlinigi.Models.EvcilHayvan>
+@{
+    ViewData["Title"] = "Evcil Hayvanlarım";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Evcil Hayvanlarım</h2>
+    <a asp-action="Ekle" class="btn btn-primary">+ Yeni Evcil Hayvan Ekle</a>
+</div>
+
+@if (TempData["Mesaj"] != null)
+{
+    <div class="alert alert-success">@TempData["Mesaj"]</div>
+}
+@if (TempData["Hata"] != null)
+{
+    <div class="alert alert-danger">@TempData["Hata"]</div>
+}
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">Henüz kayıtlı bir evcil hayvan bulunmuyor.</div>
+}
+else
+{
+    <div class="row g-3">
+        @foreach (var item in Model)
+        {
+            <div class="col-md-4">
+                <div class="card h-100 shadow-sm">
+                    @if (!string.IsNullOrEmpty(item.FotografYolu))
+                    {
+                        <img src="@item.FotografYolu" class="card-img-top" style="height: 200px; object-fit: cover;" alt="@item.Ad" />
+                    }
+                    <div class="card-body">
+                        <h5 class="card-title">@item.Ad</h5>
+                        <p class="card-text mb-1"><strong>Tür / Irk:</strong> @item.Tur @(string.IsNullOrEmpty(item.Irk) ? "" : $"- {item.Irk}")</p>
+                        <p class="card-text mb-1"><strong>Doğum Tarihi:</strong> @item.DogumTarihi.ToString("dd.MM.yyyy")</p>
+                        <p class="card-text mb-2"><strong>Kilo:</strong> @item.Kilo kg</p>
+                        <div class="d-flex gap-1 flex-wrap">
+                            <a asp-action="Asilar" asp-route-id="@item.Id" class="btn btn-sm btn-info">Aşılar (@item.AsiKayitlari.Count)</a>
+                            <a asp-action="Duzenle" asp-route-id="@item.Id" class="btn btn-sm btn-warning">Düzenle</a>
+                            <form asp-action="Sil" asp-route-id="@item.Id" method="post" class="d-inline" onsubmit="return confirm('Bu kaydı silmek istediğinize emin misiniz?');">
+                                <button type="submit" class="btn btn-sm btn-danger">Sil</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}

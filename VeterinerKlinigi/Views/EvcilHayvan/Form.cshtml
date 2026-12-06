@@ -1,0 +1,51 @@
+﻿@model VeterinerKlinigi.Models.EvcilHayvan
+@{
+    ViewData["Title"] = ViewBag.Islem;
+    string actionName = Model.Id == 0 ? "Ekle" : "Duzenle";
+}
+
+<h2>@ViewBag.Islem</h2>
+
+<form asp-action="@actionName" method="post" enctype="multipart/form-data" class="col-md-6 mt-3">
+    <input type="hidden" asp-for="Id" />
+    <div asp-validation-summary="ModelOnly" class="text-danger mb-2"></div>
+
+    <div class="mb-3">
+        <label asp-for="Ad" class="form-label">Adı</label>
+        <input asp-for="Ad" class="form-control" placeholder="Örn: Pamuk" />
+        <span asp-validation-for="Ad" class="text-danger"></span>
+    </div>
+    <div class="row mb-3">
+        <div class="col">
+            <label asp-for="Tur" class="form-label">Tür</label>
+            <input asp-for="Tur" class="form-control" placeholder="Örn: Kedi, Köpek" />
+            <span asp-validation-for="Tur" class="text-danger"></span>
+        </div>
+        <div class="col">
+            <label asp-for="Irk" class="form-label">Irk</label>
+            <input asp-for="Irk" class="form-control" placeholder="Örn: Tekir, Golden" />
+        </div>
+    </div>
+    <div class="row mb-3">
+        <div class="col">
+            <label asp-for="DogumTarihi" class="form-label">Doğum Tarihi</label>
+            <input asp-for="DogumTarihi" type="date" class="form-control" />
+            <span asp-validation-for="DogumTarihi" class="text-danger"></span>
+        </div>
+        <div class="col">
+            <label asp-for="Kilo" class="form-label">Kilo (kg)</label>
+            <input asp-for="Kilo" type="number" step="0.1" class="form-control" />
+            <span asp-validation-for="Kilo" class="text-danger"></span>
+        </div>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Fotoğraf (İsteğe Bağlı)</label>
+        <input type="file" name="fotograf" class="form-control" accept=".jpg,.jpeg,.png,.webp" />
+    </div>
+    <button type="submit" class="btn btn-success">Kaydet</button>
+    <a asp-action="Index" class="btn btn-secondary">İptal</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

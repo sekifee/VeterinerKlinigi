@@ -1,0 +1,40 @@
+﻿@model VeterinerKlinigi.Models.AsiKaydi
+@{
+    ViewData["Title"] = ViewBag.Islem;
+    string actionName = Model.Id == 0 ? "AsiEkle" : "AsiDuzenle";
+}
+
+<h2>@ViewBag.HayvanAd - @ViewBag.Islem</h2>
+
+<form asp-action="@actionName" method="post" class="col-md-6 mt-3">
+    <input type="hidden" asp-for="Id" />
+    <input type="hidden" asp-for="EvcilHayvanId" />
+    <div asp-validation-summary="ModelOnly" class="text-danger mb-2"></div>
+
+    <div class="mb-3">
+        <label asp-for="AsiAdi" class="form-label">Aşı Adı</label>
+        <input asp-for="AsiAdi" class="form-control" placeholder="Örn: Kuduz Aşısı, Karma Aşı" />
+        <span asp-validation-for="AsiAdi" class="text-danger"></span>
+    </div>
+    <div class="row mb-3">
+        <div class="col">
+            <label asp-for="YapildigiTarih" class="form-label">Yapıldığı Tarih</label>
+            <input asp-for="YapildigiTarih" type="date" class="form-control" />
+            <span asp-validation-for="YapildigiTarih" class="text-danger"></span>
+        </div>
+        <div class="col">
+            <label asp-for="SonrakiDozTarihi" class="form-label">Sonraki Doz Tarihi</label>
+            <input asp-for="SonrakiDozTarihi" type="date" class="form-control" />
+        </div>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Notlar" class="form-label">Notlar</label>
+        <textarea asp-for="Notlar" class="form-control" rows="2"></textarea>
+    </div>
+    <button type="submit" class="btn btn-success">Kaydet</button>
+    <a asp-action="Asilar" asp-route-id="@Model.EvcilHayvanId" class="btn btn-secondary">İptal</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
