@@ -1,0 +1,74 @@
+﻿@model List<VeterinerKlinigi.Models.Randevu>
+@using VeterinerKlinigi.Models
+@{
+    ViewData["Title"] = "Randevular";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Randevular</h2>
+    @if (User.IsInRole("Uye") || User.IsInRole("Admin"))
+    {
+        <a asp-action="Olustur" class="btn btn-primary">+ Yeni Randevu Al</a>
+    }
+</div>
+
+@if (TempData["Mesaj"] != null)
+{
+    <div class="alert alert-success">@TempData["Mesaj"]</div>
+}
+@if (TempData["Hata"] != null)
+{
+    <div class="alert alert-danger">@TempData["Hata"]</div>
+}
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">Henüz kayıtlı randevu bulunmuyor.</div>
+}
+else
+{
+    <table class="table table-bordered table-striped align-middle">
+        <thead>
+            <tr>
+                <th>Tarih / Saat</th>
+                <th>Evcil Hayvan</th>
+                <th>Hizmet</th>
+                <th>Veteriner</th>
+                <th>Süre / Ücret</th>
+                <th>Durum</th>
+                <th style="width: 180px;">İşlemler</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var r in Model)
+            {
+                string badgeClass = r.Durum switch
+                {
+                    RandevuDurumu.Bekliyor => "bg-warning text-dark",
+                    RandevuDurumu.Onaylandi => "bg-success",
+                    RandevuDurumu.Reddedildi => "bg-danger",
+                    RandevuDurumu.Tamamlandi => "bg-primary",
+                    _ => "bg-secondary"
+                };
+
+                <tr>
+                    <td>@r.RandevuTarihi.ToString("dd.MM.yyyy HH:mm")</td>
+                    <td>@r.EvcilHayvan?.Ad</td>
+                    <td>@r.Hizmet?.Ad</td>
+                    <td>@r.Veteriner?.AdSoyad</td>
+                    <td>@r.SureDakika dk / @r.Ucret.ToString("N2") ₺</td>
+                    <td><span class="badge @badgeClass">@r.Durum</span></td>
+                    <td>
+                        <a asp-action="Detay" asp-route-id="@r.Id" class="btn btn-sm btn-info">Detay</a>
+                        @if (User.IsInRole("Admin") || r.Durum == RandevuDurumu.Bekliyor)
+                        {
+                            <form asp-action="Sil" asp-route-id="@r.Id" method="post" class="d-inline" onsubmit="return confirm('Bu randevuyu silmek istediğinize emin misiniz?');">
+                                <button type="submit" class="btn btn-sm btn-danger">Sil</button>
+                            </form>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

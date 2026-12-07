@@ -1,0 +1,58 @@
+﻿@model VeterinerKlinigi.Models.Randevu
+@using VeterinerKlinigi.Models
+@{
+    ViewData["Title"] = "Randevu Detayı";
+}
+
+<h2>Randevu Detayı #@Model.Id</h2>
+
+@if (TempData["Mesaj"] != null)
+{
+    <div class="alert alert-success">@TempData["Mesaj"]</div>
+}
+@if (TempData["Hata"] != null)
+{
+    <div class="alert alert-danger">@TempData["Hata"]</div>
+}
+
+<div class="card col-md-8 mt-3">
+    <div class="card-body">
+        <p><strong>Evcil Hayvan:</strong> @Model.EvcilHayvan?.Ad (@Model.EvcilHayvan?.Tur)</p>
+        <p><strong>Hizmet:</strong> @Model.Hizmet?.Ad</p>
+        <p><strong>Veteriner Hekim:</strong> @Model.Veteriner?.AdSoyad</p>
+        <p><strong>Tarih / Saat:</strong> @Model.RandevuTarihi.ToString("dd.MM.yyyy HH:mm")</p>
+        <p><strong>Süre / Ücret:</strong> @Model.SureDakika dk / @Model.Ucret.ToString("N2") ₺</p>
+        <p><strong>Durum:</strong> <span class="badge bg-secondary">@Model.Durum</span></p>
+        <p><strong>Muayene Notu:</strong> @(string.IsNullOrEmpty(Model.MuayeneNotu) ? "Henüz girilmedi." : Model.MuayeneNotu)</p>
+    </div>
+</div>
+
+@if (User.IsInRole("Admin") || User.IsInRole("Veteriner"))
+{
+    <div class="card col-md-8 mt-3 border-primary">
+        <div class="card-header bg-primary text-white">Randevu Yönetimi (Onay / Red / Muayene Notu)</div>
+        <div class="card-body">
+            <form asp-action="DurumGuncelle" method="post">
+                <input type="hidden" name="id" value="@Model.Id" />
+                <div class="mb-3">
+                    <label class="form-label">Yeni Durum</label>
+                    <select name="yeniDurum" class="form-select">
+                        <option value="@((int)RandevuDurumu.Bekliyor)" selected="@(Model.Durum == RandevuDurumu.Bekliyor)">Bekliyor</option>
+                        <option value="@((int)RandevuDurumu.Onaylandi)" selected="@(Model.Durum == RandevuDurumu.Onaylandi)">Onaylandı</option>
+                        <option value="@((int)RandevuDurumu.Reddedildi)" selected="@(Model.Durum == RandevuDurumu.Reddedildi)">Reddedildi</option>
+                        <option value="@((int)RandevuDurumu.Tamamlandi)" selected="@(Model.Durum == RandevuDurumu.Tamamlandi)">Tamamlandı</option>
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Muayene Notu</label>
+                    <textarea name="muayeneNotu" class="form-control" rows="3" placeholder="Muayene bulguları ve öneriler...">@Model.MuayeneNotu</textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Güncelle</button>
+            </form>
+        </div>
+    </div>
+}
+
+<div class="mt-3">
+    <a asp-action="Index" class="btn btn-secondary">Randevulara Dön</a>
+</div>

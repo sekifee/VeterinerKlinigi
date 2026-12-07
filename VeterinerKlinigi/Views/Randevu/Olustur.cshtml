@@ -1,0 +1,85 @@
+﻿@model VeterinerKlinigi.DTOs.RandevuOlusturDto
+@{
+    ViewData["Title"] = "Yeni Randevu Al";
+    var hayvanlar = ViewBag.Hayvanlar as List<VeterinerKlinigi.Models.EvcilHayvan> ?? new();
+    var hizmetler = ViewBag.Hizmetler as List<VeterinerKlinigi.Models.Hizmet> ?? new();
+    var veterinerler = ViewBag.Veterinerler as List<VeterinerKlinigi.Models.Veteriner> ?? new();
+}
+
+<h2>Yeni Randevu Al</h2>
+
+@if (!hayvanlar.Any())
+{
+    <div class="alert alert-warning mt-3">
+        Randevu alabilmek için önce bir evcil hayvan eklemelisiniz.
+        <a asp-controller="EvcilHayvan" asp-action="Ekle" class="btn btn-sm btn-primary ms-2">Evcil Hayvan Ekle</a>
+    </div>
+}
+else
+{
+    <div class="row mt-3">
+        <div class="col-md-6">
+            <form asp-action="Olustur" method="post">
+                <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+                <div class="mb-3">
+                    <label asp-for="EvcilHayvanId" class="form-label">Evcil Hayvan</label>
+                    <select asp-for="EvcilHayvanId" class="form-select" required>
+                        <option value="">-- Seçiniz --</option>
+                        @foreach (var h in hayvanlar)
+                        {
+                            <option value="@h.Id">@h.Ad (@h.Tur)</option>
+                        }
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="HizmetId" class="form-label">Hizmet</label>
+                    <select asp-for="HizmetId" id="hizmetSelect" class="form-select" required>
+                        <option value="">-- Seçiniz --</option>
+                        @foreach (var h in hizmetler)
+                        {
+                            <option value="@h.Id">@h.Ad (@h.SureDakika dk - @h.Ucret.ToString("N2") ₺)</option>
+                        }
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="VeterinerId" class="form-label">Veteriner Hekim</label>
+                    <select asp-for="VeterinerId" id="veterinerSelect" class="form-select" required>
+                        <option value="">-- Seçiniz --</option>
+                        @foreach (var v in veterinerler)
+                        {
+                            <option value="@v.Id">@v.AdSoyad (@v.UzmanlikAlani)</option>
+                        }
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="RandevuTarihi" class="form-label">Tarih ve Saat</label>
+                    <input asp-for="RandevuTarihi" id="tarihInput" type="datetime-local" class="form-control"
+                           value="@Model.RandevuTarihi.ToString("yyyy-MM-ddTHH:mm")" required />
+                </div>
+
+                <button type="submit" class="btn btn-success">Randevu Oluştur</button>
+                <a asp-action="Index" class="btn btn-secondary">İptal</a>
+            </form>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header bg-light d-flex justify-content-between align-items-center">
+                    <strong>Uygun Saatleri Kontrol Et</strong>
+                    <button type="button" id="btnUygunSaat" class="btn btn-sm btn-outline-primary">Saatleri Getir</button>
+                </div>
+                <div class="card-body" id="uygunSaatListesi">
+                    <p class="text-muted mb-0">Hizmet ve tarih seçip <strong>Saatleri Getir</strong> butonuna basarak boş aralıkları görebilir, tıklayarak otomatik seçebilirsiniz.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
