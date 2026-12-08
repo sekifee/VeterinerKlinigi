@@ -336,5 +336,12 @@ namespace VeterinerKlinigi.Controllers
             }
             return RedirectToAction(nameof(Musaitlikler), new { id = veterinerId });
         }
+
+        [HttpGet]
+        public IActionResult Raporlar()
+        {
+            return View();
+        }
+
     }
 }

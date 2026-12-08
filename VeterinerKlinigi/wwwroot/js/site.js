@@ -33,3 +33,42 @@ $(document).on('click', '.slot-btn', function () {
     $('#veterinerSelect').val($(this).data('vet'));
     $('#tarihInput').val($(this).data('dt'));
 });
+
+function raporlariYukle() {
+    if ($('#ciroTabloBody').length === 0) return;
+
+    $.getJSON('/api/klinik/ciro-raporu', function (data) {
+        if (!data || data.length === 0) {
+            $('#ciroTabloBody').html('<tr><td colspan="3" class="text-muted">Henüz onaylanmış veya tamamlanmış randevu yok.</td></tr>');
+            return;
+        }
+        var html = '';
+        var genelToplam = 0;
+        data.forEach(function (item) {
+            genelToplam += item.toplamCiro;
+            html += '<tr><td>' + item.hizmetAdi + '</td><td>' + item.randevuSayisi + '</td><td>' + item.toplamCiro.toFixed(2) + ' ₺</td></tr>';
+        });
+        html += '<tr class="table-info fw-bold"><td colspan="2">GENEL TOPLAM</td><td>' + genelToplam.toFixed(2) + ' ₺</td></tr>';
+        $('#ciroTabloBody').html(html);
+    });
+
+    $.getJSON('/api/klinik/veterinerler', function (data) {
+        if (!data || data.length === 0) {
+            $('#vetApiTabloBody').html('<tr><td colspan="3" class="text-muted">Kayıtlı veteriner yok.</td></tr>');
+            return;
+        }
+        var html = '';
+        data.forEach(function (v) {
+            html += '<tr><td>' + v.adSoyad + '</td><td>' + v.uzmanlikAlani + '</td><td>' + v.hizmetler.join(', ') + '</td></tr>';
+        });
+        $('#vetApiTabloBody').html(html);
+    });
+}
+
+$(function () {
+    raporlariYukle();
+});
+
+$(document).on('click', '#btnRaporYenile', function () {
+    raporlariYukle();
+});
