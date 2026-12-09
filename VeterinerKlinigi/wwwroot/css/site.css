@@ -1,31 +1,138 @@
-html {
-  font-size: 14px;
-}
-
-@media (min-width: 768px) {
-  html {
-    font-size: 16px;
-  }
-}
-
-.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+:root {
+    --vet-primary: #db2777;
+    --vet-primary-dark: #be185d;
+    --vet-accent: #f472b6;
+    --vet-bg: #fff5f8;
+    --vet-surface: #ffffff;
+    --vet-text: #2d1623;
+    --vet-muted: #7c5268;
+    --leopard-light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' opacity='0.10'%3E%3Cpath d='M22 18c6-5 15-3 17 4 2 6-3 13-10 14-8 1-14-5-12-12' stroke='%239d174d' stroke-width='4.5' stroke-linecap='round'/%3E%3Cellipse cx='27' cy='25' rx='5' ry='4' fill='%23f472b6'/%3E%3Cpath d='M82 14c7-3 14 2 13 9-1 7-9 11-15 8-5-3-7-10-3-14' stroke='%239d174d' stroke-width='4.5' stroke-linecap='round'/%3E%3Cellipse cx='85' cy='22' rx='5' ry='4' fill='%23f472b6'/%3E%3Cpath d='M52 56c8-4 16 1 15 9-1 7-10 12-17 8-6-3-7-11-3-15' stroke='%239d174d' stroke-width='4.5' stroke-linecap='round'/%3E%3Cellipse cx='56' cy='64' rx='6' ry='4' fill='%23f472b6'/%3E%3Cpath d='M14 82c6-4 14 0 14 7 0 6-7 11-13 9-5-2-7-9-4-13' stroke='%239d174d' stroke-width='4' stroke-linecap='round'/%3E%3Cellipse cx='19' cy='89' rx='4.5' ry='3.5' fill='%23f472b6'/%3E%3Cpath d='M92 84c7-5 16-1 16 7 0 7-8 12-15 9-6-2-8-10-4-14' stroke='%239d174d' stroke-width='4.5' stroke-linecap='round'/%3E%3Cellipse cx='97' cy='92' rx='5' ry='4' fill='%23f472b6'/%3E%3Ccircle cx='58' cy='24' r='3.5' fill='%23be185d'/%3E%3Ccircle cx='104' cy='54' r='3' fill='%23be185d'/%3E%3Ccircle cx='34' cy='58' r='3' fill='%23be185d'/%3E%3Ccircle cx='66' cy='102' r='3.5' fill='%23be185d'/%3E%3C/g%3E%3C/svg%3E");
+    --leopard-hero: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' opacity='0.22'%3E%3Cpath d='M22 18c6-5 15-3 17 4 2 6-3 13-10 14-8 1-14-5-12-12' stroke='%23500724' stroke-width='4.5' stroke-linecap='round'/%3E%3Cellipse cx='27' cy='25' rx='5' ry='4' fill='%23fbcfe8'/%3E%3Cpath d='M82 14c7-3 14 2 13 9-1 7-9 11-15 8-5-3-7-10-3-14' stroke='%23500724' stroke-width='4.5' stroke-linecap='round'/%3E%3Cellipse cx='85' cy='22' rx='5' ry='4' fill='%23fbcfe8'/%3E%3Cpath d='M52 56c8-4 16 1 15 9-1 7-10 12-17 8-6-3-7-11-3-15' stroke='%23500724' stroke-width='4.5' stroke-linecap='round'/%3E%3Cellipse cx='56' cy='64' rx='6' ry='4' fill='%23fbcfe8'/%3E%3Cpath d='M14 82c6-4 14 0 14 7 0 6-7 11-13 9-5-2-7-9-4-13' stroke='%23500724' stroke-width='4' stroke-linecap='round'/%3E%3Cellipse cx='19' cy='89' rx='4.5' ry='3.5' fill='%23fbcfe8'/%3E%3Cpath d='M92 84c7-5 16-1 16 7 0 7-8 12-15 9-6-2-8-10-4-14' stroke='%23500724' stroke-width='4.5' stroke-linecap='round'/%3E%3Cellipse cx='97' cy='92' rx='5' ry='4' fill='%23fbcfe8'/%3E%3Ccircle cx='58' cy='24' r='3.5' fill='%23500724'/%3E%3Ccircle cx='104' cy='54' r='3' fill='%23500724'/%3E%3Ccircle cx='34' cy='58' r='3' fill='%23500724'/%3E%3Ccircle cx='66' cy='102' r='3.5' fill='%23500724'/%3E%3C/g%3E%3C/svg%3E");
 }
 
 html {
-  position: relative;
-  min-height: 100%;
+    font-size: 15px;
+    position: relative;
+    min-height: 100%;
 }
 
 body {
-  margin-bottom: 60px;
+    background-color: var(--vet-bg);
+    background-image: var(--leopard-light);
+    color: var(--vet-text);
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    margin-bottom: 70px;
 }
 
-.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
-  color: var(--bs-secondary-color);
-  text-align: end;
+/* Navbar (Pembe + Leopar) */
+.vet-navbar {
+    background-image: var(--leopard-hero), linear-gradient(135deg, #9d174d, #db2777, #ec4899);
+    box-shadow: 0 4px 16px rgba(190, 24, 93, 0.25);
 }
 
-.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
-  text-align: start;
+    .vet-navbar .navbar-brand {
+        font-weight: 700;
+        letter-spacing: 0.3px;
+        color: #ffffff !important;
+    }
+
+    .vet-navbar .nav-link {
+        color: rgba(255, 255, 255, 0.92) !important;
+        font-weight: 500;
+        border-radius: 10px;
+        padding: 0.45rem 0.85rem !important;
+        transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+        .vet-navbar .nav-link:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+            color: #ffffff !important;
+        }
+
+/* Hero Alanı (Pembe + Leopar) */
+.vet-hero {
+    background-image: var(--leopard-hero), linear-gradient(135deg, #be185d 0%, #db2777 55%, #f472b6 100%);
+    color: #ffffff;
+    border-radius: 20px;
+    padding: 3rem 2.5rem;
+    box-shadow: 0 14px 32px rgba(190, 24, 93, 0.24);
+}
+
+    .vet-hero h1 {
+        font-weight: 800;
+        letter-spacing: -0.4px;
+        text-shadow: 0 2px 8px rgba(80, 7, 36, 0.25);
+    }
+
+/* Kartlar */
+.card {
+    border: 1px solid #fbcfe8;
+    border-radius: 16px;
+    background-color: var(--vet-surface);
+    box-shadow: 0 6px 18px rgba(219, 39, 119, 0.08);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card-hover:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 26px rgba(219, 39, 119, 0.16);
+}
+
+.card-header {
+    border-top-left-radius: 15px !important;
+    border-top-right-radius: 15px !important;
+    font-weight: 600;
+}
+
+/* Tablolar */
+.table {
+    background-color: var(--vet-surface);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 4px 14px rgba(219, 39, 119, 0.07);
+}
+
+    .table thead th {
+        background-color: #fce7f3;
+        color: var(--vet-primary-dark);
+        font-weight: 600;
+        border-bottom: 2px solid #f9a8d4;
+    }
+
+/* Butonlar ve Formlar */
+.btn {
+    border-radius: 10px;
+    font-weight: 500;
+}
+
+.btn-primary {
+    background-color: var(--vet-primary);
+    border-color: var(--vet-primary);
+}
+
+    .btn-primary:hover {
+        background-color: var(--vet-primary-dark);
+        border-color: var(--vet-primary-dark);
+    }
+
+.form-control, .form-select {
+    border-radius: 10px;
+    border-color: #f9a8d4;
+}
+
+    .form-control:focus, .form-select:focus {
+        border-color: var(--vet-primary);
+        box-shadow: 0 0 0 0.2rem rgba(219, 39, 119, 0.2);
+    }
+
+/* Footer */
+.vet-footer {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 60px;
+    line-height: 60px;
+    background-color: #ffffff;
+    border-top: 2px solid #fbcfe8;
+    color: var(--vet-muted);
 }
